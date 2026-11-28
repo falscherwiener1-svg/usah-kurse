@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:27:16Z",
+ "generated": "2026-11-28T19:06:17Z",
  "model": "1.0",
  "rf": {
   "rate": 0.0494,
@@ -12859,7 +12859,9 @@
     "items": []
    },
    "stand_zahlen": "2026-06-30",
-   "warnungen": [],
+   "warnungen": [
+    "Letzte Quartalszahlen vom 2026-06-30 – älter als 150 Tage."
+   ],
    "hinweise": [
     "SEC-Datenbank noch ohne Bericht zum 2026-06-30 – 62 Werte direkt aus der Einreichung 0000034088-26-000093 ergänzt.",
     "Kein operatives Ergebnis in XBRL – Vorsteuerergebnis als Näherung."
