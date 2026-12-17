@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T22:02:19Z",
+ "generated": "2026-12-17T17:20:52Z",
  "model": "1.0",
  "rf": {
   "rate": 0.049,
@@ -25585,12 +25585,12 @@
     }
    ],
    "guidance": {
-    "filed": "2026-09-23",
-    "report": "2026-09-23",
+    "filed": "2026-12-17",
+    "report": "2026-12-17",
     "urls": [
-     "https://www.sec.gov/Archives/edgar/data/40704/000162828026063141/0001628280-26-063141-index-headers.html",
-     "https://www.sec.gov/Archives/edgar/data/40704/000162828026063141/0001628280-26-063141-index.html",
-     "https://www.sec.gov/Archives/edgar/data/40704/000162828026063141/a20260923ex99.htm"
+     "https://www.sec.gov/Archives/edgar/data/40704/000162828026079908/0001628280-26-079908-index-headers.html",
+     "https://www.sec.gov/Archives/edgar/data/40704/000162828026079908/0001628280-26-079908-index.html",
+     "https://www.sec.gov/Archives/edgar/data/40704/000162828026079908/a20261217ex99.htm"
     ],
     "items": []
    },
