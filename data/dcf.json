@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T21:55:15Z",
+ "generated": "2026-12-22T18:10:59Z",
  "model": "1.0",
  "rf": {
   "rate": 0.0502,
@@ -21079,12 +21079,12 @@
     }
    ],
    "guidance": {
-    "filed": "2026-09-23",
-    "report": "2026-09-23",
+    "filed": "2026-12-22",
+    "report": "2026-12-22",
     "urls": [
-     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/payx-ex99_1.htm",
-     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/0000723531-26-000004-index-headers.html",
-     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/0000723531-26-000004-index.html"
+     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/payx-ex99_1.htm",
+     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/0000723531-26-000011-index-headers.html",
+     "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/0000723531-26-000011-index.html"
     ],
     "items": []
    },
