@@ -7,7 +7,7 @@ Quellen
   SEC EDGAR 8-K Item 2.02 (EX-99)   Prognose der Firma (Guidance), sofern mit Zahlen veröffentlicht
   US-Treasury Daily Yield Curve     risikoloser Zins (10 Jahre)
   Damodaran (NYU Stern) ERPbymonth  implizite Marktrisikoprämie
-  data/prices.json (IEX HIST)       Kurs, 5-Jahres-Beta gegen SPY
+  data/prices.json (Yahoo)          Kurs, 5-Jahres-Beta gegen SPY
 
 Modell
   FCFF = operativer Cashflow − Investitionen − aktienbasierte Vergütung + Zinsaufwand × (1 − Steuer)
