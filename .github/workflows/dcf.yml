@@ -1,57 +1,20 @@
-name: DCF-Bewertung
+name: DCF Sync nach WordPress
 
 on:
-  workflow_run:
-    workflows: ["IEX-Schlusskurse"]
-    types: [completed]
   schedule:
-    - cron: "0 14 * * 1-5"        # Mo–Fr 14:00 UTC, falls der Kurslauf ausfällt
+    - cron: "45 12 * * 2-6"   # Di–Sa 12:45 UTC, nach dem Kurslauf (11:30 UTC)
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: dcf
-
 jobs:
-  dcf:
+  dcf-sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      SEC_UA: ${{ vars.SEC_UA || 'USAktienHub Research kontakt@usaktienhub.de' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install openpyxl
-      - run: git pull --ff-only origin main
-      - run: python dcf.py --cache /tmp/cache
-      - name: Speichern
-        run: |
-          git config user.name  "kurse-bot"
-          git config user.email "kurse-bot@users.noreply.github.com"
-          cp data/dcf.json /tmp/dcf.json
-          for i in 1 2 3 4 5; do
-            git fetch origin main && git reset --hard origin/main
-            cp /tmp/dcf.json data/dcf.json
-            git add data/dcf.json
-            git diff --cached --quiet && exit 0
-            git commit -m "DCF $(date -u +%F)" && git push && exit 0
-            sleep 10
-          done
-          exit 1
-      - name: WordPress benachrichtigen
-        if: always()
+        with:
+          python-version: "3.12"
+      - name: Plausible DCF Fair Values in WordPress aktualisieren
         env:
-          KEY: ${{ secrets.USAH_SYNC_KEY }}
-        run: |
-          [ -z "$KEY" ] && { echo "Kein USAH_SYNC_KEY hinterlegt"; exit 0; }
-          sleep 330   # raw.githubusercontent.com hält Dateien bis zu 5 Minuten im Cache
-          for i in 1 2 3; do
-            code=$(curl -s -o /tmp/sync.json -w "%{http_code}" -X POST -H "X-USAH-Key: $KEY" --max-time 280 https://usaktienhub.de/wp-json/usah/v1/sync)
-            echo "HTTP $code: $(cat /tmp/sync.json)"
-            [ "$code" = "200" ] && exit 0
-            sleep 60
-          done
-          echo "::warning::WordPress-Abgleich fehlgeschlagen (HTTP $code). Plugin-Cron übernimmt um 16:15/23:15."
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PW: ${{ secrets.WP_APP_PW }}
+        run: python3 dcf_sync.py
